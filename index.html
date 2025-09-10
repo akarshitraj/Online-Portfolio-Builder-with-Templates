@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Portfolio Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Online Portfolio Builder</h1>
+  </header>
+
+  <main>
+    <form id="portfolioForm">
+      <h2>Enter Your Details</h2>
+      <label>Name:</label>
+      <input type="text" id="name" placeholder="Your Name" required>
+      <label>About You:</label>
+      <textarea id="about" placeholder="Write something about yourself"></textarea>
+      <label>Skills (comma separated):</label>
+      <input type="text" id="skills" placeholder="HTML, CSS, JS">
+      <label>Projects (comma separated with URL: name|url):</label>
+      <input type="text" id="projects" placeholder="Project1|url1, Project2|url2">
+      <label>Social Links (comma separated: platform|url):</label>
+      <input type="text" id="social" placeholder="LinkedIn|url, GitHub|url">
+      <label>Select Template:</label>
+      <select id="templateSelect">
+        <option value="template1.html">Template 1</option>
+        <option value="template2.html">Template 2</option>
+        <option value="template3.html">Template 3</option>
+      </select>
+      <button type="submit">Generate Portfolio</button>
+    </form>
+
+    <div id="preview">
+      <h2>Live Preview</h2>
+      <iframe id="portfolioPreview" src="" frameborder="0"></iframe>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Template 3</title>
+<style>body { font-family:'Arial',sans-serif; margin:0; padding:0; background:#f0f8ff; } .container { max-width:900px; margin:30px auto; display:grid; grid-template-columns:1fr 1fr; gap:20px; } .card { background:white; padding:20px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.1); transition:0.3s; } .card:hover { transform:translateY(-5px); box-shadow:0 10px 25px rgba(0,0,0,0.2); } h1,h2 { text-align:center; } h1 { grid-column: span 2; color:#ff4500; } ul { list-style:none; padding:0; } li { margin:5px 0; } a { color:#ff4500; text-decoration:none; } a:hover { text-decoration:underline; }</style>
+</head>
+<body>
+<div class="container">
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const name = urlParams.get('name');
+  const about = urlParams.get('about');
+  const skills = urlParams.get('skills').split('|');
+  const projects = urlParams.get('projects').split('|');
+  const social = urlParams.get('social').split('|');
+  document.write(`<h1>${name}</h1>`);
+  document.write(`<div class="card"><h2>About Me</h2><p>${about}</p></div>`);
+  document.write(`<div class="card"><h2>Skills</h2><ul>` + skills.map(s => `<li>${s}</li>`).join('') + `</ul></div>`);
+  document.write(`<div class="card"><h2>Projects</h2><ul>` + projects.map(p => { const [n,l] = p.split(','); return `<li><a href="${l}" target="_blank">${n}</a></li>`; }).join('') + `</ul></div>`);
+  document.write(`<div class="card"><h2>Social</h2><ul>` + social.map(s => { const [plat,link] = s.split(','); return `<li><a href="${link}" target="_blank">${plat}</a></li>`; }).join('') + `</ul></div>`);
+</script>
+</div>
+</body>
+</html>

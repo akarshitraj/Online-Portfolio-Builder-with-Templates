@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Template 2</title>
+<style>body { font-family: 'Roboto', sans-serif; margin:0; padding:0; background:#121212; color:#eee; } .container { max-width:800px; margin:30px auto; padding:20px; background:#1e1e1e; border-radius:15px; box-shadow:0 0 20px rgba(0,0,0,0.5); } h1 { color:#00e5ff; text-align:center; } h2 { color:#00e5ff; margin-top:20px; border-bottom:1px solid #00e5ff; padding-bottom:5px; } ul { list-style:none; padding:0; } li { margin:5px 0; } a { color:#00e5ff; text-decoration:none; } a:hover { text-decoration:underline; }</style>
+</head>
+<body>
+<div class="container">
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const name = urlParams.get('name');
+  const about = urlParams.get('about');
+  const skills = urlParams.get('skills').split('|');
+  const projects = urlParams.get('projects').split('|');
+  const social = urlParams.get('social').split('|');
+  document.write(`<h1>${name}</h1>`);
+  document.write(`<p>${about}</p>`);
+  document.write('<h2>Skills</h2><ul>' + skills.map(s => `<li>${s}</li>`).join('') + '</ul>');
+  document.write('<h2>Projects</h2><ul>' + projects.map(p => { const [n,l] = p.split(','); return `<li><a href="${l}" target="_blank">${n}</a></li>`; }).join('') + '</ul>');
+  document.write('<h2>Social Links</h2><ul>' + social.map(s => { const [plat,link] = s.split(','); return `<li><a href="${link}" target="_blank">${plat}</a></li>`; }).join('') + '</ul>');
+</script>
+</div>
+</body>
+</html>
